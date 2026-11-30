@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.tokenswatch/mcp",
+  "title": "TokensWatch LLM API pricing",
+  "description": "Current LLM API prices with cache, batch and long-context rates, cost estimates and change history.",
+  "version": "1.0.1",
+  "websiteUrl": "https://tokenswatch.net/mcp/",
+  "repository": {
+    "url": "https://github.com/CoryMink/tokenswatch-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://tokenswatch.net/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://tokenswatch.net/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.tokenswatch.net/mcp"
+    }
+  ]
+}

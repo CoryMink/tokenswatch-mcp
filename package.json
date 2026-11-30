@@ -1,0 +1,22 @@
+﻿{
+  "name": "tokenswatch-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote MCP server for the TokensWatch LLM API pricing dataset",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node --test \"test/*.test.js\"",
+    "check": "wrangler deploy --dry-run --outdir .wrangler/check",
+    "deploy": "wrangler deploy"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@cfworker/json-schema": "^4.1.7",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

@@ -1,0 +1,14 @@
+﻿{
+  // Remote MCP server over the TokensWatch dataset. Stateless and read-only.
+  "name": "tokenswatch-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "routes": [{ "pattern": "mcp.tokenswatch.net", "custom_domain": true }],
+  // Reads the dataset straight from the site Worker instead of over the internet.
+  "services": [{ "binding": "SITE", "service": "tokenwatch" }],
+  // 120 requests per minute per IP.
+  "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "4711", "simple": { "limit": 120, "period": 60 } }],
+  "observability": { "enabled": true }
+}
