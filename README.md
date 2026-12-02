@@ -7,6 +7,12 @@ A free, remote [MCP](https://modelcontextprotocol.io/) server that gives AI assi
 rates for models from Anthropic, OpenAI, Google, xAI, DeepSeek and Mistral. Prices are re-verified
 twice a day against each provider's own pricing page.
 
+Live prices from the same data, refreshed twice a day ([get a badge for any model](https://tokenswatch.net/widgets/)):
+
+[![Claude Sonnet 5.5 API price per 1M tokens](https://tokenswatch.net/badge/claude-sonnet-5-5.svg)](https://tokenswatch.net/models/claude-sonnet-5-5/)
+[![GPT-6.2 Sol API price per 1M tokens](https://tokenswatch.net/badge/gpt-6-2-sol.svg)](https://tokenswatch.net/models/gpt-6-2-sol/)
+[![Gemini 4 Carbon API price per 1M tokens](https://tokenswatch.net/badge/gemini-4-carbon.svg)](https://tokenswatch.net/models/gemini-4-carbon/)
+
 - **Endpoint:** `https://mcp.tokenswatch.net/mcp` (Streamable HTTP, no auth, read-only)
 - **Docs:** https://tokenswatch.net/mcp/
 - **Registry:** `net.tokenswatch/mcp` in the official MCP Registry
