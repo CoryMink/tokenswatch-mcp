@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { CfWorkerJsonSchemaValidator } from '@modelcontextprotocol/sdk/validation/cfworker';
 import { registerTools } from './tools.js';
+import { mcpUsage, recordUsage } from './usage.js';
 
 export const SERVER_INFO = { name: 'tokenswatch', title: 'TokensWatch LLM API pricing', version: '1.0.0' };
 const MCP_PATH = '/mcp';
@@ -26,9 +27,10 @@ const INSTRUCTIONS =
 export default {
   /**
    * @param {Request} request
-   * @param {{ SITE?: Fetcher, RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } }} env
+   * @param {{ SITE?: Fetcher, STATS?: D1Database, RATE_LIMITER?: { limit(o: { key: string }): Promise<{ success: boolean }> } }} env
+   * @param {ExecutionContext} [ctx]
    */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
@@ -42,13 +44,24 @@ export default {
     if (length > MAX_BODY_BYTES) return text('Request body too large.', 413);
 
     try {
-      return withCors(await handleMcp(request, env));
+      return withCors(await handleMcp(await countUsage(request, env, ctx), env));
     } catch (err) {
       console.error('mcp request failed', err instanceof Error ? err.stack : err);
       return withCors(jsonRpcError(-32603, 'Internal server error'));
     }
   },
 };
+
+/**
+ * Counts methods, tools and client names for POSTs (skipped for our own e2e test,
+ * which sends x-tokenswatch-test). Returns a request whose body can still be read.
+ */
+async function countUsage(request, env, ctx) {
+  if (request.method !== 'POST' || !env.STATS || !ctx || request.headers.has('x-tokenswatch-test')) return request;
+  const body = await request.text();
+  ctx.waitUntil(recordUsage(env.STATS, mcpUsage(body)).catch((err) => console.error('mcp usage not counted', err.message)));
+  return new Request(request, { body });
+}
 
 /** Stateless mode: a fresh server and transport per request. */
 async function handleMcp(request, env) {

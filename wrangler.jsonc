@@ -8,6 +8,8 @@
   "routes": [{ "pattern": "mcp.tokenswatch.net", "custom_domain": true }],
   // Reads the dataset straight from the site Worker instead of over the internet.
   "services": [{ "binding": "SITE", "service": "tokenwatch" }],
+  // Anonymous usage counts (method, tool, client app name) in the site's stats database.
+  "d1_databases": [{ "binding": "STATS", "database_name": "tokenwatch-stats", "database_id": "6c00c583-32a5-46f3-a576-7ccedc22ef2c" }],
   // 120 requests per minute per IP.
   "ratelimits": [{ "name": "RATE_LIMITER", "namespace_id": "4711", "simple": { "limit": 120, "period": 60 } }],
   "observability": { "enabled": true }

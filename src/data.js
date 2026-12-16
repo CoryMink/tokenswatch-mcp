@@ -47,7 +47,8 @@ async function fetchJson(url, env) {
 
 async function fetchOnce(fetcher, url) {
   const res = await fetcher.fetch(url, {
-    headers: { accept: 'application/json' },
+    // Lets the site count dataset loads from this server apart from other clients.
+    headers: { accept: 'application/json', 'x-tokenswatch-client': 'mcp' },
     signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     cf: { cacheTtl: EDGE_CACHE_SECONDS, cacheEverything: true },
   });

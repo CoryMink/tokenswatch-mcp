@@ -9,7 +9,7 @@ let nextId = 1;
 async function rpc(method, params) {
   const res = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18' },
+    headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2025-06-18', 'x-tokenswatch-test': '1' },
     body: JSON.stringify({ jsonrpc: '2.0', id: nextId++, method, params }),
   });
   assert.equal(res.status, 200, `${method} -> HTTP ${res.status}: ${await res.clone().text()}`);

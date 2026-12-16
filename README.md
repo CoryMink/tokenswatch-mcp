@@ -74,3 +74,10 @@ domain); remove those to deploy your own copy.
 
 Code: MIT. Pricing data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), credit
 [TokensWatch](https://tokenswatch.net).
+
+## Privacy
+
+The server is stateless and keeps no logs of what you ask. For aggregate usage numbers it counts,
+per day, which MCP methods and tools are called and the client app name sent on `initialize`
+(for example `claude-code`). It stores nothing about the caller: no IP address, no arguments, no
+results. Site-wide details: https://tokenswatch.net/privacy/
